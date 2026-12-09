@@ -5,6 +5,7 @@ import LawJP.ReadingFaults
 import LawJP.Logic
 import LawJP.Historical
 import LawJP.TaxCivil
+import LawJP.InheritanceShare
 import LawJP.Check
 import LawJP.Corpus.Constitution
 import LawJP.Corpus.Civil

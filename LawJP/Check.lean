@@ -2,6 +2,7 @@ import LawJP.ReadingFaults
 import LawJP.Logic
 import LawJP.Historical
 import LawJP.TaxCivil
+import LawJP.InheritanceShare
 
 /-! Print the axiom dependencies of the headline theorems, so a reader can see
 that each result is closed by evaluation and not by `sorry`. -/
@@ -25,3 +26,8 @@ that each result is closed by evaluation and not by `sorry`. -/
 #print axioms LawJP.TaxCivil.tsm_88_3_read_across_fails
 #print axioms LawJP.TaxCivil.tsm_transitional_read_across_drops_42_5
 #print axioms LawJP.TaxCivil.share_asymmetry
+#print axioms LawJP.InheritanceShare.national_tax_5_3_excess_liability
+#print axioms LawJP.InheritanceShare.zero_share_zero_tax
+#print axioms LawJP.InheritanceShare.will_only_shields_a_from_tax_not_from_creditor
+#print axioms LawJP.InheritanceShare.partition_skew_tax_reaches_a_fully
+#print axioms LawJP.InheritanceShare.bequest_reached_by_39_not_5

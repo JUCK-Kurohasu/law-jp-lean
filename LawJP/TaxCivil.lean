@@ -243,7 +243,9 @@ its wording across 2019-07-01.  So for the same estate the tax authority's claim
 heir follows the will, and an ordinary creditor's claim may follow the statute.
 
 5条3項 softens this: an heir who actually received more than their share of the tax is
-liable for the others' tax up to the excess.  The model leaves 5条3項 out.
+liable for the others' tax up to the excess.  The model below leaves 5条3項 out; it is
+kept as the first statement of the asymmetry.  `LawJP/InheritanceShare.lean` adds 5条3項
+and 国税徴収法39条 and compares several scenarios (`research/inheritance-share-gap.md`).
 -/
 
 theorem national_tax_5_apportions_by_share_incl_will :
