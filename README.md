@@ -114,6 +114,10 @@ theorem land_lease_3_and_civil_604_disagree :
 - **民法×税法に矛盾は無い。** 時効の援用（民法145条 / 通則法72条2項）、期間の末日（民法142条 / 通則法10条2項・地方税法20条の5第2項）、
   到達と発信（民法97条1項 / 通則法22条）、相続分（民法902条の2 / 通則法5条2項）は、どれも税法側の明文の特則で決着する。
   ただし相続分では、遺言で相続分 0 とされた相続人に対し、国税の承継額は 0、私人の相続債権者は法定相続分で請求できる、という非対称が残る。
+- **相続分の差は意図して残された制度差。** 国税庁は 902条の2 の新設に合わせた通達改正（2019）で、指定相続分によることを改めて明記した。
+  由来は、1959 年当時の民法学説に依拠した旧国税徴収法27条である。どちらが強いかは場面で入れ替わる。
+  遺言で偏らせると私債権者が強く、遺産分割で偏らせると通則法5条3項を持つ国が強い。
+  詳細は `research/inheritance-share-gap.md`、モデルは `LawJP/InheritanceShare.lean`。
 
 ```lean
 theorem tsm_87_5_read_across_fails :
@@ -185,7 +189,7 @@ e-Gov API v2 ──fetch_laws.py──> data/raw/*.xml
                                   │
         LawJP/Corpus/*.lean, LawJP/Refs.lean, LawJP/Faults.lean
                                   │
-        LawJP/Kernel.lean + ReadingFaults.lean + Logic.lean + TaxCivil.lean（手書き）
+        LawJP/Kernel.lean + ReadingFaults.lean + Logic.lean + TaxCivil.lean + InheritanceShare.lean（手書き）
                                   │
                               lake build
 ```
@@ -198,6 +202,7 @@ e-Gov API v2 ──fetch_laws.py──> data/raw/*.xml
 - `LawJP/ReadingFaults.lean` — 読み替え不整合の定理
 - `LawJP/Logic.lean` — 規範矛盾の手モデル
 - `LawJP/TaxCivil.lean` — 税法の読替え不全・前方参照・民法×税法の非対称
+- `LawJP/InheritanceShare.lean` — 相続分の差（通則法5条2項・3項、民法902条の2、国税徴収法39条）の場面比較
 - `LawJP/Check.lean` — 主要定理の公理依存を表示
 - `tools/export_results.py` — `results/*.csv` と `summary.json` を出力
 
@@ -242,12 +247,13 @@ LawJP/
   Logic.lean           規範矛盾のモデル
   Historical.lean      改正で消えた罰則空白の記録（公選法2019）
   TaxCivil.lean        税法の読替え不全・前方参照・民法×税法の非対称
+  InheritanceShare.lean 相続分の差の場面比較
   Check.lean           公理依存の表示
 tools/                 取得・解析・生成・出力
 data/laws.json         対象法令と ID
 data/law_names.json    法令名 → ID（9,013件）
 results/               参照監査・読み替え不整合・読替え検査の CSV/JSON
-research/              調査メモ（文書化された事例、参照切れ、突ける犯罪、税法・民法）
+research/              調査メモ（文書化された事例、参照切れ、突ける犯罪、税法・民法、相続分の差）
 ```
 
 ## 出典・ライセンス
