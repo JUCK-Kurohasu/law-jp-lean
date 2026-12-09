@@ -1,0 +1,52 @@
+{
+  "source": "https://laws.e-gov.go.jp/api/1/lawdata/{lawId}",
+  "snapshot": "2026-12-09",
+  "laws": 26,
+  "main_articles": 8178,
+  "supplementary_articles": 4864,
+  "references": 54678,
+  "references_by_status": {
+    "ok": 37461,
+    "external": 10374,
+    "missing": 6183,
+    "deleted": 660
+  },
+  "main_references": 21294,
+  "main_references_by_status": {
+    "ok": 15580,
+    "external": 3898,
+    "missing": 1783,
+    "deleted": 33
+  },
+  "raw_faults": 6843,
+  "reading_faults_verified_in_lean": 8,
+  "reference_faults_verified": 2,
+  "laws_by_articles": {
+    "constitution": 103,
+    "civil": 1173,
+    "penal": 301,
+    "companies": 1078,
+    "civil_procedure": 475,
+    "criminal_procedure": 724,
+    "labor_standards": 124,
+    "road_traffic": 355,
+    "national_tax": 194,
+    "administrative_procedure": 48,
+    "local_tax": 1348,
+    "land_lease": 61,
+    "consumer_contract": 61,
+    "family_registry": 171,
+    "nationality": 21,
+    "labor_contract": 21,
+    "immigration": 316,
+    "railway_rule": 143,
+    "care_rule": 548,
+    "care_order": 131,
+    "drug_qms_rule": 21,
+    "device_qms_rule": 106,
+    "eia_rule": 38,
+    "gas_accounting_rule": 11,
+    "diet": 188,
+    "election": 418
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "constitution": {
+    "law_id": "321CONSTITUTION",
+    "file": "data/raw/constitution.xml",
+    "bytes": 85256
+  },
+  "civil": {
+    "law_id": "129AC0000000089",
+    "file": "data/raw/civil.xml",
+    "bytes": 1775381
+  },
+  "penal": {
+    "law_id": "140AC0000000045",
+    "file": "data/raw/penal.xml",
+    "bytes": 416317
+  },
+  "companies": {
+    "law_id": "417AC0000000086",
+    "file": "data/raw/companies.xml",
+    "bytes": 3431577
+  },
+  "civil_procedure": {
+    "law_id": "408AC0000000109",
+    "file": "data/raw/civil_procedure.xml",
+    "bytes": 928762
+  },
+  "criminal_procedure": {
+    "law_id": "323AC0000000131",
+    "file": "data/raw/criminal_procedure.xml",
+    "bytes": 1393938
+  },
+  "labor_standards": {
+    "law_id": "322AC0000000049",
+    "file": "data/raw/labor_standards.xml",
+    "bytes": 431309
+  },
+  "road_traffic": {
+    "law_id": "335AC0000000105",
+    "file": "data/raw/road_traffic.xml",
+    "bytes": 1559937
+  },
+  "national_tax": {
+    "law_id": "337AC0000000066",
+    "file": "data/raw/national_tax.xml",
+    "bytes": 1008065
+  },
+  "administrative_procedure": {
+    "law_id": "405AC0000000088",
+    "file": "data/raw/administrative_procedure.xml",
+    "bytes": 155197
+  },
+  "local_tax": {
+    "law_id": "325AC0000000226",
+    "file": "data/raw/local_tax.xml",
+    "bytes": 13024849
+  },
+  "land_lease": {
+    "law_id": "403AC0000000090",
+    "file": "data/raw/land_lease.xml",
+    "bytes": 129465
+  },
+  "consumer_contract": {
+    "law_id": "412AC0000000061",
+    "file": "data/raw/consumer_contract.xml",
+    "bytes": 249644
+  },
+  "family_registry": {
+    "law_id": "322AC0000000224",
+    "file": "data/raw/family_registry.xml",
+    "bytes": 348449
+  },
+  "nationality": {
+    "law_id": "325AC0000000147",
+    "file": "data/raw/nationality.xml",
+    "bytes": 61679
+  },
+  "labor_contract": {
+    "law_id": "419AC0000000128",
+    "file": "data/raw/labor_contract.xml",
+    "bytes": 37537
+  },
+  "immigration": {
+    "law_id": "326CO0000000319",
+    "file": "data/raw/immigration.xml",
+    "bytes": 1254613
+  },
+  "railway_rule": {
+    "law_id": "362M50000800006",
+    "file": "data/raw/railway_rule.xml",
+    "bytes": 880880
+  },
+  "care_rule": {
+    "law_id": "411M50000100036",
+    "file": "data/raw/care_rule.xml",
+    "bytes": 4559047
+  },
+  "care_order": {
+    "law_id": "410CO0000000412",
+    "file": "data/raw/care_order.xml",
+    "bytes": 1623975
+  },
+  "drug_qms_rule": {
+    "law_id": "416M60000100136",
+    "file": "data/raw/drug_qms_rule.xml",
+    "bytes": 77895
+  },
+  "device_qms_rule": {
+    "law_id": "416M60000100169",
+    "file": "data/raw/device_qms_rule.xml",
+    "bytes": 479320
+  },
+  "eia_rule": {
+    "law_id": "410M50000002037",
+    "file": "data/raw/eia_rule.xml",
+    "bytes": 98040
+  },
+  "gas_accounting_rule": {
+    "law_id": "429M60000400023",
+    "file": "data/raw/gas_accounting_rule.xml",
+    "bytes": 517734
+  },
+  "diet": {
+    "law_id": "322AC1000000079",
+    "file": "data/raw/diet.xml",
+    "bytes": 218367
+  },
+  "election": {
+    "law_id": "325AC1000000100",
+    "file": "data/raw/election.xml",
+    "bytes": 2300114
+  }
+}
