@@ -1,132 +1,188 @@
 {
   "constitution": {
     "law_id": "321CONSTITUTION",
+    "revision_id": "321CONSTITUTION_19470503_000000000000000",
     "file": "data/raw/constitution.xml",
-    "bytes": 85256
+    "bytes": 76167
   },
   "civil": {
     "law_id": "129AC0000000089",
+    "revision_id": "129AC0000000089_20260624_508AC0000000045",
     "file": "data/raw/civil.xml",
-    "bytes": 1775381
+    "bytes": 1632919
   },
   "penal": {
     "law_id": "140AC0000000045",
+    "revision_id": "140AC0000000045_20260521_507AC0000000039",
     "file": "data/raw/penal.xml",
-    "bytes": 416317
+    "bytes": 379605
   },
   "companies": {
     "law_id": "417AC0000000086",
+    "revision_id": "417AC0000000086_20260812_508AC0000000064",
     "file": "data/raw/companies.xml",
-    "bytes": 3431577
+    "bytes": 3171773
   },
   "civil_procedure": {
     "law_id": "408AC0000000109",
+    "revision_id": "408AC0000000109_20260624_508AC0000000046",
     "file": "data/raw/civil_procedure.xml",
-    "bytes": 928762
+    "bytes": 856468
   },
   "criminal_procedure": {
     "law_id": "323AC0000000131",
+    "revision_id": "323AC0000000131_20261020_508AC0000000067",
     "file": "data/raw/criminal_procedure.xml",
-    "bytes": 1393938
+    "bytes": 1291100
   },
   "labor_standards": {
     "law_id": "322AC0000000049",
+    "revision_id": "322AC0000000049_20260717_508AC0000000060",
     "file": "data/raw/labor_standards.xml",
-    "bytes": 431309
+    "bytes": 398281
   },
   "road_traffic": {
     "law_id": "335AC0000000105",
+    "revision_id": "335AC0000000105_20260721_508AC0000000052",
     "file": "data/raw/road_traffic.xml",
-    "bytes": 1559937
+    "bytes": 1454175
   },
   "national_tax": {
     "law_id": "337AC0000000066",
+    "revision_id": "337AC0000000066_20261101_507AC0000000013",
     "file": "data/raw/national_tax.xml",
-    "bytes": 1008065
+    "bytes": 934867
   },
   "administrative_procedure": {
     "law_id": "405AC0000000088",
+    "revision_id": "405AC0000000088_20260724_508AC0000000066",
     "file": "data/raw/administrative_procedure.xml",
-    "bytes": 155197
+    "bytes": 142311
   },
   "local_tax": {
     "law_id": "325AC0000000226",
+    "revision_id": "325AC0000000226_20261124_508AC0000000002",
     "file": "data/raw/local_tax.xml",
-    "bytes": 13024849
+    "bytes": 12166949
   },
   "land_lease": {
     "law_id": "403AC0000000090",
+    "revision_id": "403AC0000000090_20260521_504AC0000000048",
     "file": "data/raw/land_lease.xml",
-    "bytes": 129465
+    "bytes": 119357
   },
   "consumer_contract": {
     "law_id": "412AC0000000061",
+    "revision_id": "412AC0000000061_20260624_508AC0000000046",
     "file": "data/raw/consumer_contract.xml",
-    "bytes": 249644
+    "bytes": 231220
   },
   "family_registry": {
     "law_id": "322AC0000000224",
+    "revision_id": "322AC0000000224_20260903_508AC0000000027",
     "file": "data/raw/family_registry.xml",
-    "bytes": 348449
+    "bytes": 319705
   },
   "nationality": {
     "law_id": "325AC0000000147",
+    "revision_id": "325AC0000000147_20250601_504AC0000000068",
     "file": "data/raw/nationality.xml",
-    "bytes": 61679
+    "bytes": 56185
   },
   "labor_contract": {
     "law_id": "419AC0000000128",
+    "revision_id": "419AC0000000128_20200401_430AC0000000071",
     "file": "data/raw/labor_contract.xml",
-    "bytes": 37537
+    "bytes": 34484
   },
   "immigration": {
     "law_id": "326CO0000000319",
+    "revision_id": "326CO0000000319_20261001_508AC0000000032",
     "file": "data/raw/immigration.xml",
-    "bytes": 1254613
+    "bytes": 1162641
   },
   "railway_rule": {
     "law_id": "362M50000800006",
+    "revision_id": "362M50000800006_20260401_507M60000800120",
     "file": "data/raw/railway_rule.xml",
-    "bytes": 880880
+    "bytes": 807454
   },
   "care_rule": {
     "law_id": "411M50000100036",
+    "revision_id": "411M50000100036_20261112_508M60000100153",
     "file": "data/raw/care_rule.xml",
-    "bytes": 4559047
+    "bytes": 1992135
   },
   "care_order": {
     "law_id": "410CO0000000412",
+    "revision_id": "410CO0000000412_20261001_508CO0000000274",
     "file": "data/raw/care_order.xml",
-    "bytes": 1623975
+    "bytes": 1508507
   },
   "drug_qms_rule": {
     "law_id": "416M60000100136",
+    "revision_id": "416M60000100136_20210801_503M60000100015",
     "file": "data/raw/drug_qms_rule.xml",
-    "bytes": 77895
+    "bytes": 71524
   },
   "device_qms_rule": {
     "law_id": "416M60000100169",
+    "revision_id": "416M60000100169_20260501_507M60000100117",
     "file": "data/raw/device_qms_rule.xml",
-    "bytes": 479320
+    "bytes": 443562
   },
   "eia_rule": {
     "law_id": "410M50000002037",
+    "revision_id": "410M50000002037_20260401_508M60001000002",
     "file": "data/raw/eia_rule.xml",
-    "bytes": 98040
+    "bytes": 90584
   },
   "gas_accounting_rule": {
     "law_id": "429M60000400023",
+    "revision_id": "429M60000400023_20251225_507M60000400006",
     "file": "data/raw/gas_accounting_rule.xml",
-    "bytes": 517734
+    "bytes": 86916
   },
   "diet": {
     "law_id": "322AC1000000079",
+    "revision_id": "322AC1000000079_20250523_507AC0000000039",
     "file": "data/raw/diet.xml",
-    "bytes": 218367
+    "bytes": 198305
   },
   "election": {
     "law_id": "325AC1000000100",
+    "revision_id": "325AC1000000100_20260903_508AC0000000027",
     "file": "data/raw/election.xml",
-    "bytes": 2300114
+    "bytes": 2109898
+  },
+  "income_tax": {
+    "law_id": "340AC0000000033",
+    "revision_id": "340AC0000000033_20261201_508AC0000000012",
+    "file": "data/raw/income_tax.xml",
+    "bytes": 16437169
+  },
+  "corporation_tax": {
+    "law_id": "340AC0000000034",
+    "revision_id": "340AC0000000034_20261001_508AC0000000012",
+    "file": "data/raw/corporation_tax.xml",
+    "bytes": 3216230
+  },
+  "consumption_tax": {
+    "law_id": "363AC0000000108",
+    "revision_id": "363AC0000000108_20261101_507AC0000000013",
+    "file": "data/raw/consumption_tax.xml",
+    "bytes": 1296252
+  },
+  "tax_special_measures": {
+    "law_id": "332AC0000000026",
+    "revision_id": "332AC0000000026_20261201_508AC0000000012",
+    "file": "data/raw/tax_special_measures.xml",
+    "bytes": 14474767
+  },
+  "tax_collection": {
+    "law_id": "334AC0000000147",
+    "revision_id": "334AC0000000147_20260525_506AC0000000052",
+    "file": "data/raw/tax_collection.xml",
+    "bytes": 594940
   }
 }

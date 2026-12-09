@@ -15,6 +15,10 @@ READING = [
     ("device_qms_rule", "医療機器及び体外診断用医薬品の製造管理及び品質管理の基準に関する省令", "83条", "55条", "法第六十八条の二第一項", "法第六十八条の二の六第一項"),
     ("eia_rule", "環境影響評価法施行規則", "19条の3", "1条の2", "範囲と想定される", "範囲であると想定される"),
     ("gas_accounting_rule", "ガス事業託送供給収支計算規則", "10条", "6条", "第十五条第四項の表第十一号", "第二十一条第四項の表第十一号"),
+    # tax laws (research/tax-civil-findings.md, LawJP/TaxCivil.lean)
+    ("local_tax", "地方税法", "603条の2の2第2項", "601条2項", "（本項の規定により…以下本項において同じ。）", "（この項の規定により…以下この項において同じ。）"),
+    ("tax_special_measures", "租税特別措置法", "87条の5第2項", "85条2項", "当該譲渡に係る同条第一項に規定する対価の額", "当該譲渡に係る対価の額（同条第一項に規定する対価の額をいう。…）"),
+    ("tax_special_measures", "租税特別措置法", "88条の3第2項", "85条2項", "当該譲渡に係る同条第一項に規定する対価の額", "当該譲渡に係る対価の額（同条第一項に規定する対価の額をいう。…）"),
 ]
 
 def main():
@@ -23,7 +27,8 @@ def main():
     refs = d["refs"]
     main = [r for r in refs if not r["from_suppl"]]
     summary = {
-        "source": "https://laws.e-gov.go.jp/api/1/lawdata/{lawId}",
+        "source": "https://laws.e-gov.go.jp/api/2/law_data/{lawId}?law_full_text_format=xml",
+        "revisions": "data/laws.json (revision_id per law)",
         "snapshot": "2026-12-09",
         "laws": len(d["articles"]),
         "main_articles": sum(len(v) for v in d["articles"].values()),
