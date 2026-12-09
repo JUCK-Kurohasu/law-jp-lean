@@ -19,6 +19,8 @@ READING = [
     ("local_tax", "地方税法", "603条の2の2第2項", "601条2項", "（本項の規定により…以下本項において同じ。）", "（この項の規定により…以下この項において同じ。）"),
     ("tax_special_measures", "租税特別措置法", "87条の5第2項", "85条2項", "当該譲渡に係る同条第一項に規定する対価の額", "当該譲渡に係る対価の額（同条第一項に規定する対価の額をいう。…）"),
     ("tax_special_measures", "租税特別措置法", "88条の3第2項", "85条2項", "当該譲渡に係る同条第一項に規定する対価の額", "当該譲渡に係る対価の額（同条第一項に規定する対価の額をいう。…）"),
+    # laws added in research/outside-corpus.md (LawJP/OutsideCorpus.lean)
+    ("local_tax_order", "地方税法施行令", "54条の48の2第1項（表）", "54条の42第1項・第3項", "以下本項（、第三項及び第八項）において同じ", "以下この項（、第三項及び第八項）において同じ"),
 ]
 
 def main():
@@ -38,6 +40,9 @@ def main():
         "main_references": len(main),
         "main_references_by_status": dict(collections.Counter(r["status"] for r in main)),
         "raw_faults": sum(1 for r in refs if r["status"] in ("missing", "deleted")),
+        "references_to_parent": sum(1 for r in refs if r.get("via") == "parent"),
+        "main_references_to_parent_by_status": dict(collections.Counter(
+            r["status"] for r in main if r.get("via") == "parent")),
         "reading_faults_verified_in_lean": len(READING),
         "reference_faults_verified": 2,
         "laws_by_articles": {k: len(v) for k, v in d["articles"].items()},
@@ -46,9 +51,9 @@ def main():
 
     with (RESULTS / "references.csv").open("w", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["law", "from", "from_supplementary", "target_law", "target", "status"])
+        w.writerow(["law", "from", "from_supplementary", "target_law", "target", "status", "via"])
         for r in refs:
-            w.writerow([r["law"], r["from"], r["from_suppl"], r["target_law"], r["text"], r["status"]])
+            w.writerow([r["law"], r["from"], r["from_suppl"], r["target_law"], r["text"], r["status"], r.get("via", "")])
 
     with (RESULTS / "faults.csv").open("w", newline="") as f:
         w = csv.writer(f)

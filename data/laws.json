@@ -184,5 +184,83 @@
     "revision_id": "334AC0000000147_20260525_506AC0000000052",
     "file": "data/raw/tax_collection.xml",
     "bytes": 594940
+  },
+  "railway": {
+    "law_id": "361AC0000000092",
+    "revision_id": "361AC0000000092_20250601_504AC0000000068",
+    "file": "data/raw/railway.xml",
+    "bytes": 216425
+  },
+  "care_insurance": {
+    "law_id": "409AC0000000123",
+    "revision_id": "409AC0000000123_20261001_507AC0000000087",
+    "file": "data/raw/care_insurance.xml",
+    "bytes": 1791008
+  },
+  "pmd_act": {
+    "law_id": "335AC0000000145",
+    "revision_id": "335AC0000000145_20260521_505AC0000000063",
+    "file": "data/raw/pmd_act.xml",
+    "bytes": 1480316
+  },
+  "eia": {
+    "law_id": "409AC0000000081",
+    "revision_id": "409AC0000000081_20261102_508AC0000000062",
+    "file": "data/raw/eia.xml",
+    "bytes": 313614
+  },
+  "gas_business": {
+    "law_id": "329AC0000000051",
+    "revision_id": "329AC0000000051_20251225_506AC0000000067",
+    "file": "data/raw/gas_business.xml",
+    "bytes": 796379
+  },
+  "inheritance_tax": {
+    "law_id": "325AC0000000073",
+    "revision_id": "325AC0000000073_20260401_506AC0000000008",
+    "file": "data/raw/inheritance_tax.xml",
+    "bytes": 834342
+  },
+  "national_tax_order": {
+    "law_id": "337CO0000000135",
+    "revision_id": "337CO0000000135_20260401_507CO0000000126",
+    "file": "data/raw/national_tax_order.xml",
+    "bytes": 360233
+  },
+  "local_tax_order": {
+    "law_id": "325CO0000000245",
+    "revision_id": "325CO0000000245_20261124_508CO0000000083",
+    "file": "data/raw/local_tax_order.xml",
+    "bytes": 7419946
+  },
+  "tax_collection_order": {
+    "law_id": "334CO0000000329",
+    "revision_id": "334CO0000000329_20260525_507CO0000000244",
+    "file": "data/raw/tax_collection_order.xml",
+    "bytes": 194677
+  },
+  "local_autonomy": {
+    "law_id": "322AC0000000067",
+    "revision_id": "322AC0000000067_20261203_508AC0000000027",
+    "file": "data/raw/local_autonomy.xml",
+    "bytes": 2470920
+  },
+  "gi_act": {
+    "law_id": "426AC0000000084",
+    "revision_id": "426AC0000000084_20250601_504AC0000000068",
+    "file": "data/raw/gi_act.xml",
+    "bytes": 119572
+  },
+  "digital_admin": {
+    "law_id": "414AC0000000151",
+    "revision_id": "414AC0000000151_20261102_508AC0000000062",
+    "file": "data/raw/digital_admin.xml",
+    "bytes": 172997
+  },
+  "industrial_tech": {
+    "law_id": "412AC0000000044",
+    "revision_id": "412AC0000000044_20190401_430AC0000000033",
+    "file": "data/raw/industrial_tech.xml",
+    "bytes": 48072
   }
 }

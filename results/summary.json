@@ -2,25 +2,30 @@
   "source": "https://laws.e-gov.go.jp/api/2/law_data/{lawId}?law_full_text_format=xml",
   "revisions": "data/laws.json (revision_id per law)",
   "snapshot": "2026-12-09",
-  "laws": 31,
-  "main_articles": 9497,
-  "supplementary_articles": 10384,
-  "references": 111124,
+  "laws": 44,
+  "main_articles": 12383,
+  "supplementary_articles": 13416,
+  "references": 148134,
   "references_by_status": {
-    "ok": 78949,
-    "external": 14792,
-    "missing": 14901,
-    "deleted": 2482
+    "ok": 108384,
+    "external": 18798,
+    "missing": 17878,
+    "deleted": 3074
   },
-  "main_references": 34133,
+  "main_references": 47042,
   "main_references_by_status": {
-    "ok": 25838,
-    "external": 5921,
-    "missing": 2259,
-    "deleted": 115
+    "ok": 38446,
+    "external": 6662,
+    "missing": 1753,
+    "deleted": 181
   },
-  "raw_faults": 17383,
-  "reading_faults_verified_in_lean": 11,
+  "raw_faults": 20952,
+  "references_to_parent": 5971,
+  "main_references_to_parent_by_status": {
+    "ok": 4986,
+    "missing": 1
+  },
+  "reading_faults_verified_in_lean": 12,
   "reference_faults_verified": 2,
   "laws_by_articles": {
     "constitution": 103,
@@ -53,6 +58,19 @@
     "corporation_tax": 262,
     "consumption_tax": 85,
     "tax_special_measures": 497,
-    "tax_collection": 173
+    "tax_collection": 173,
+    "railway": 75,
+    "care_insurance": 405,
+    "pmd_act": 357,
+    "eia": 80,
+    "gas_business": 246,
+    "inheritance_tax": 110,
+    "national_tax_order": 82,
+    "local_tax_order": 855,
+    "tax_collection_order": 64,
+    "local_autonomy": 520,
+    "gi_act": 45,
+    "digital_admin": 28,
+    "industrial_tech": 19
   }
 }

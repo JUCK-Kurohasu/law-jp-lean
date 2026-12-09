@@ -9,7 +9,9 @@ the target (law, article, paragraph) is resolved and A is searched for in the ta
 current text.  A clause whose A is absent cannot fire: the substitution has nothing to
 replace.  The output is a candidate list, not a verdict (see research/tax-civil-findings.md):
 
-  * the target is resolved heuristically (同条 / 同項 / 前条 / 前項 / 同法 / named laws);
+  * the target is resolved heuristically (同条 — the provision a 準用 applies, else the last
+    article cited — / 同項 / 前条 / 前項 / 同法 / 同令 / named laws;
+    a bare 「法」 or 「令」 in an order or rule is its parent act or order, as in parse.py);
   * A may legitimately be absent when it is introduced by another read-across that
     applies first (flagged `chained`), or when the target is itself an earlier version.
 
@@ -25,6 +27,8 @@ writes: results/read-across.csv
 """
 import csv, json, pathlib, re, sys
 import xml.etree.ElementTree as ET
+
+from parse import ORDER, PARENT  # bare 「法」「令」 in a rule or order mean its parent act / order
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 K = "一二三四五六七八九十百千"
@@ -93,6 +97,34 @@ def art_num(m):
     return n
 
 
+def bare_parent(prefix, key):
+    """「法第N条」 / 「令第N条」 with no kanji before 法/令: the parent act / order of a rule."""
+    m = re.search(r"(?<![\u4e00-\u9fff])(法|令)$", prefix)
+    if not m:
+        return None
+    return (PARENT if m.group(1) == "法" else ORDER).get(key)
+
+
+def junyo_subject(t, cut, refs):
+    """「Xの規定は、…Yについて準用する。この場合において、同条…」: 同条 is X, the provision
+    being applied, even though Y was cited after X.  Only when no article is cited between
+    「この場合において」 and 同条."""
+    k = t.rfind("この場合において", 0, cut)
+    inq = quoted_mask(t)
+    if k < 0 or any(t[i] == "。" and not inq[i] for i in range(k, cut)):
+        return None
+    if any(k <= r[0] < cut for r in refs):   # 「この場合において、第N条中…、同条…」: 同条 is 第N条
+        return None
+    ends = [i for i in range(k - 1) if t[i] == "。" and not inq[i]]
+    start = ends[-1] + 1 if ends else 0
+    prev = t[start:k]
+    j = prev.find("の規定は")
+    if j < 0 or "準用する" not in prev:
+        return None
+    subj = [r for r in refs if start <= r[0] < start + j]
+    return (subj[-1][1], subj[-1][2]) if subj else None
+
+
 def strip_captions(s):
     # drop parenthetical captions such as 第六十九条第一項（外国税額の控除）
     prev = None
@@ -130,9 +162,10 @@ class Resolver:
         alts = sorted((re.escape(n) for n in names if len(n) >= 2), key=len, reverse=True)
         self.name_re = re.compile("|".join(alts))
 
-    def last_law_name(self, text, pos, inq):
-        """Law named last before pos, outside quotation marks (for 同法)."""
-        named = [m.group() for m in self.name_re.finditer(text[:pos]) if not inq[m.start()]]
+    def last_law_name(self, text, pos, inq, suffix=""):
+        """Law named last before pos, outside quotation marks (for 同法; 同令 with suffix="令")."""
+        named = [m.group() for m in self.name_re.finditer(text[:pos])
+                 if not inq[m.start()] and m.group().endswith(suffix)]
         return self.names[named[-1]] if named else None
 
     def law_refs(self, text, key, order, idx):
@@ -160,6 +193,10 @@ class Resolver:
                     law = self.names[name]
             if law is None and pre_s.endswith("同法"):
                 law = self.last_law_name(text, pos - 2, inq)
+            if law is None and pre_s.endswith("同令"):
+                law = self.last_law_name(text, pos - 2, inq, "令")
+            if law is None:
+                law = bare_parent(pre_s, key)
             if law is None and out and re.search(
                     rf"(?:、|及び|並びに|から|又は|若しくは){ART}?$|{ART}(?:第{NUM}項)*(?:第{NUM}号)*(?:、|及び|並びに|から|又は|若しくは)$", pre_s):
                 law = out[-1][1]
@@ -172,10 +209,10 @@ def target_chunk(t, pos):
     head = t[max(0, pos - 160):pos]
     head = strip_captions(head)
     # list form: 第六十五条第一項、第三項第二号及び第五項第二号
-    m = re.search(rf"((?:[^\s、。「」（）]*?法)?(?:同法)?(?:{ART}|同条)(?:第{NUM}項)?(?:第{NUM}号)?(?:(?:、|及び|並びに)(?:第{NUM}項)?(?:第{NUM}号)?)+)$", head)
+    m = re.search(rf"((?:[^\s、。「」（）条]*?法)?(?:同法)?(?:{ART}|同条)(?:第{NUM}項)?(?:第{NUM}号)?(?:(?:、|及び|並びに)(?:第{NUM}項)?(?:第{NUM}号)?)+)$", head)
     if m:
         return m.group(1)
-    m = re.search(rf"((?:[^\s、。「」（）]*?法)?(?:同法)?(?:{ART}|同条|前条|次条)?(?:(?:第{NUM}項|同項|前項|次項)(?:(?:及び|並びに|、)第{NUM}項)*)?(?:第{NUM}号(?:[イロハニホヘトチリヌルヲ])?)?(?:本文|ただし書|前段|後段|各号列記以外の部分)?)$", head)
+    m = re.search(rf"((?:[^\s、。「」（）条]*?(?:法|令))?(?:同法|同令)?(?:{ART}|同条|前条|次条)?(?:(?:第{NUM}項|同項|前項|次項)(?:(?:及び|並びに|、)第{NUM}項)*)?(?:第{NUM}号(?:[イロハニホヘトチリヌルヲ])?)?(?:本文|ただし書|前段|後段|各号列記以外の部分)?)$", head)
     return m.group(1) if m else ""
 
 
@@ -265,9 +302,13 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
     inq = quoted_mask(s)
     m = re.search(r"上欄に掲げる(.{0,40}?)(?:の規定|規定)中", s)
     deflaw, defart = key, None
-    if m and "同条" in m.group(1):           # 「上欄に掲げる同条の規定中」: 直前の条
-        before = [r for r in res.law_refs(s, key, law["order"], idx) if r[0] < m.start()]
-        if before:
+    if m and "同条" in m.group(1):           # 「上欄に掲げる同条の規定中」: 準用元、なければ直前の条
+        refs = res.law_refs(s, key, law["order"], idx)
+        before = [r for r in refs if r[0] < m.start()]
+        subj = junyo_subject(s, m.start(), refs)
+        if subj:
+            deflaw, defart = subj
+        elif before:
             deflaw, defart = before[-1][1], before[-1][2]
     elif m and m.group(1):
         names = [x.group() for x in res.name_re.finditer(m.group(1))]
@@ -275,6 +316,10 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
             deflaw = res.names[names[-1]]
         elif "同法" in m.group(1):
             deflaw = res.last_law_name(s, m.start(), inq) or "EXT:?"
+        ma = REF_ART.search(m.group(1))
+        if ma:                                # 「上欄に掲げる第二十四条の三の規定中」
+            deflaw = bare_parent(m.group(1)[:ma.start()], key) or deflaw
+            defart = art_num(ma)
     else:
         refs = res.law_refs(s, key, law["order"], idx)
         laws_in = {r[1] for r in refs}
@@ -305,9 +350,11 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
         if mj:                                # 「X条において読み替えて準用するY条」: the target is Y
             target_txt, flag = target_txt[mj.end():], "table,chained"
         names = [x.group() for x in res.name_re.finditer(target_txt)]
+        ma = REF_ART.search(target_txt)
         if names:
             tlaw = res.names[names[-1]]
-        ma = REF_ART.search(target_txt)
+        elif ma and bare_parent(target_txt[:ma.start()], key):
+            tlaw = bare_parent(target_txt[:ma.start()], key)
         if ma:
             tart = art_num(ma)
         elif target_txt.startswith("前条") and tlaw == key:
@@ -353,6 +400,14 @@ def resolve(chunk, t, pos, refs, key, anum, pnum, idx, law, res):
         tlaw = res.last_law_name(t, pos - len(chunk) - 1, quoted_mask(t))
         if tlaw is None:
             return None
+    elif "同令" in chunk:
+        tlaw = res.last_law_name(t, pos - len(chunk) - 1, quoted_mask(t), "令")
+        if tlaw is None:
+            return None
+    else:
+        ma = REF_ART.search(chunk)
+        if ma:
+            tlaw = bare_parent(t[:pos - len(chunk) - 1] + chunk[:ma.start()], key)
     m = REF_ART.search(chunk)
     tart = None
     if m:
@@ -360,10 +415,15 @@ def resolve(chunk, t, pos, refs, key, anum, pnum, idx, law, res):
         if tlaw is None:
             tlaw = key
     elif "同条" in chunk:
-        prev = [r for r in refs if r[0] < pos]
-        if not prev:
+        cut = t.rfind("同条", 0, pos)          # refs in a parenthesis after 同条 do not count
+        subj = junyo_subject(t, cut, refs)
+        prev = [r for r in refs if r[0] < cut]
+        if subj:
+            tlaw, tart = subj
+        elif prev:
+            tlaw, tart = prev[-1][1], prev[-1][2]
+        else:
             return None
-        tlaw, tart = prev[-1][1], prev[-1][2]
     elif "前条" in chunk:
         tlaw, tart = key, law["order"][idx - 1] if idx > 0 else None
     elif "次条" in chunk:

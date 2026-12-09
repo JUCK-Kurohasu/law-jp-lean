@@ -6,6 +6,7 @@ import LawJP.Logic
 import LawJP.Historical
 import LawJP.TaxCivil
 import LawJP.InheritanceShare
+import LawJP.OutsideCorpus
 import LawJP.Check
 import LawJP.Corpus.Constitution
 import LawJP.Corpus.Civil
@@ -38,3 +39,16 @@ import LawJP.Corpus.CorporationTax
 import LawJP.Corpus.ConsumptionTax
 import LawJP.Corpus.TaxSpecialMeasures
 import LawJP.Corpus.TaxCollection
+import LawJP.Corpus.Railway
+import LawJP.Corpus.CareInsurance
+import LawJP.Corpus.PmdAct
+import LawJP.Corpus.Eia
+import LawJP.Corpus.GasBusiness
+import LawJP.Corpus.InheritanceTax
+import LawJP.Corpus.NationalTaxOrder
+import LawJP.Corpus.LocalTaxOrder
+import LawJP.Corpus.TaxCollectionOrder
+import LawJP.Corpus.LocalAutonomy
+import LawJP.Corpus.GiAct
+import LawJP.Corpus.DigitalAdmin
+import LawJP.Corpus.IndustrialTech

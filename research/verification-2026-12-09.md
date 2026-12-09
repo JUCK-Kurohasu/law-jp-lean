@@ -173,6 +173,7 @@ Lean の `QuoteMismatch` は条全体の文字列で判定するので、どの�
 7. **小さな誤り**: `README.md`:194・210（9,013 → 8,980件。法令数は時点を付けて書く）、`research/criminal-law-findings.md`:72（外患に関する罪）、`research/exploitability.md` の「QMS省令21条」→「GQP省令」、介護2件が平成12年度の経過規定であることの明記、`research/reference-faults.md` の「16法令」→「11法令」。
 8. **帰属**: README の ritsulint のリンクを `documented-conflicts.md` と揃え、8件の検出元を明記する。
 9. **地理的表示法 4.1**: 出典に戻って再確認する。再現できなければ削除するか、「未確認」に格下げする。
+   - 追記: 同法をコーパスに加えて再確認した。2号に当てる 3 句は 6 通りのどの順でも同じ文になり、再現しない（Lean `LawJP.OutsideCorpus.gi_30_item2_order_irrelevant`）。`documented-conflicts.md` §4.1 を「現行条文では再現しない」に改めた（`research/outside-corpus.md` §4.4）。
 
 ---
 
