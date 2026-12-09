@@ -162,6 +162,8 @@ Lean の `QuoteMismatch` は条全体の文字列で判定するので、どの�
 
 ## 修正提案（優先度順）
 
+> **反映状況**: 1〜3 は同日、`README.md`・`research/exploitability.md`・`LawJP/Historical.lean` に反映した。`Historical.lean` には 243条1項の柱書と3号の2の文字列、および `election_2019_send_ban_is_penalised`・`election_2019_only_display_duty_is_unpenalised`・`election_current_243_penalises_send_ban` を追加した。手写しした5つの文字列は、空白期間の9版（2018-10-25〜2020-12-12施行）すべてで原文と一致することを確認している。4〜9 は未反映。
+
 1. **公選法の期間**: `README.md`:133、`research/exploitability.md`:16・38、`LawJP/Historical.lean`:10・40・44 を「2018-10-25（平成30年法律第75号）〜2021-06-01」に直す。版IDは `…_20181025_430AC0100000075` を併記する。
 2. **二重の空白の削除**: `research/exploitability.md`:44–52・74 を直し、243条1項3号の2 による6項違反の処罰を明記する。`Historical.lean` の docstring に「243条は正しく更新されていた」と加える（243条の文字列定理を足すとなお良い）。
 3. **薬機法の罰則**: `research/exploitability.md`:18・115–117 を「86条1項19号（72条の業務停止命令違反）／85条7号（75条1項）」に直す。
