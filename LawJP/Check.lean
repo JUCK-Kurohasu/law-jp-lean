@@ -1,5 +1,6 @@
 import LawJP.ReadingFaults
 import LawJP.Logic
+import LawJP.Historical
 
 /-! Print the axiom dependencies of the headline theorems, so a reader can see
 that each result is closed by evaluation and not by `sorry`. -/
@@ -16,3 +17,4 @@ that each result is closed by evaluation and not by `sorry`. -/
 #print axioms LawJP.Logic.labor_60_tension_at_17
 #print axioms LawJP.Logic.proposal_deadline_precedes_earliest_notice
 #print axioms LawJP.Logic.criminal_procedure_lacks_98_17
+#print axioms LawJP.Historical.election_2019_display_duty_is_unpenalised
