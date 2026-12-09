@@ -8,6 +8,9 @@ Reference status:
   external  names a law outside data/laws.json (not audited yet)
 A reference inherits the nearest preceding law name within the same sentence
 (handles 第A条から第B条まで and 同法), and parenthetical law numbers are skipped.
+In a cabinet order or ministerial rule, a bare 「法第N条」 (法 not preceded by another
+kanji, so not 旧法・新法・改正法・同法) resolves to the parent act in PARENT, and a bare
+「令第N条」 to the order in ORDER; such references carry "via": "parent".
 """
 import collections, json, pathlib, re
 import xml.etree.ElementTree as ET
@@ -28,6 +31,15 @@ def expand(num):
     if ":" not in num: return [num]
     a, b = num.split(":")
     return [str(x) for x in range(int(a), int(b) + 1)]
+
+# rule or order -> the act its 「法」 means (each rule defines 「法」 or follows the convention)
+PARENT = {"railway_rule": "railway", "care_rule": "care_insurance", "care_order": "care_insurance",
+          "drug_qms_rule": "pmd_act", "device_qms_rule": "pmd_act", "eia_rule": "eia",
+          "gas_accounting_rule": "gas_business", "national_tax_order": "national_tax",
+          "local_tax_order": "local_tax", "tax_collection_order": "tax_collection"}
+# rule -> the order its 「令」 means
+ORDER = {"care_rule": "care_order"}
+BARE = re.compile(r"(?<![\u4e00-\u9fff])(法|令)$")
 
 REF = re.compile(r"第([一二三四五六七八九十百千]+)条(?:の([一二三四五六七八九十]+))?")
 
@@ -78,8 +90,12 @@ def audit(corpus, names, name_re):
                 clause = prefix[clause_start + 1:]
                 in_clause = [h for h in hits if h[1] <= m.start() and h[0] >= clause_start + 1]
                 named = False
-                if in_clause:
-                    target_key = names[in_clause[-1][2]]; named = True
+                via = None
+                bare = BARE.search(prefix)
+                if bare and (key in PARENT if bare.group(1) == "法" else key in ORDER):
+                    target_key = (PARENT if bare.group(1) == "法" else ORDER)[key]; via = "parent"
+                elif in_clause:
+                    target_key = names[in_clause[-1][2]]; named = True; via = "named"
                 elif "同法" in clause and last_law:
                     target_key = last_law
                 elif last_law and re.fullmatch(r"[第条の一二三四五六七八九十百千項号からまで及び若しくは又は、・\s]*", clause):
@@ -93,7 +109,7 @@ def audit(corpus, names, name_re):
                           "missing" if not tgt else
                           "deleted" if all(h["deleted"] for h in tgt) else "ok")
                 refs.append({"law": key, "from": rec["num"], "from_suppl": rec["supplementary"],
-                             "target_law": target_key, "named": named, "text": n, "status": status,
+                             "target_law": target_key, "named": named, "via": via or "", "text": n, "status": status,
                              "context": text[max(0, m.start()-60):m.end()+40]})
     return refs
 

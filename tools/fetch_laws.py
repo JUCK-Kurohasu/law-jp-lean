@@ -43,6 +43,22 @@ LAWS = {
     "consumption_tax": "363AC0000000108",
     "tax_special_measures": "332AC0000000026",
     "tax_collection": "334AC0000000147",
+    # laws the research cites but the corpus lacked (research/outside-corpus.md):
+    # the parent acts of the rules above, the cabinet orders behind tax provisions, and
+    # acts cited by documented cases
+    "railway": "361AC0000000092",
+    "care_insurance": "409AC0000000123",
+    "pmd_act": "335AC0000000145",
+    "eia": "409AC0000000081",
+    "gas_business": "329AC0000000051",
+    "inheritance_tax": "325AC0000000073",
+    "national_tax_order": "337CO0000000135",
+    "local_tax_order": "325CO0000000245",
+    "tax_collection_order": "334CO0000000329",
+    "local_autonomy": "322AC0000000067",
+    "gi_act": "426AC0000000084",
+    "digital_admin": "414AC0000000151",
+    "industrial_tech": "412AC0000000044",
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -61,9 +77,13 @@ def fetch(law_id: str) -> tuple[bytes, str]:
             time.sleep(2 * (attempt + 1))
 
 def main() -> None:
+    """Fetch every law, or only the keys given on the command line (merged into laws.json)."""
     RAW.mkdir(parents=True, exist_ok=True)
-    index = {}
-    for key, law_id in LAWS.items():
+    keys = sys.argv[1:] or list(LAWS)
+    path_index = ROOT / "data" / "laws.json"
+    index = json.loads(path_index.read_text()) if sys.argv[1:] and path_index.exists() else {}
+    for key in keys:
+        law_id = LAWS[key]
         data, revision = fetch(law_id)
         path = RAW / f"{key}.xml"
         path.write_bytes(data)
@@ -71,7 +91,8 @@ def main() -> None:
                       "file": str(path.relative_to(ROOT)), "bytes": len(data)}
         print(f"{key:26s} {revision:45s} {len(data):>9d} bytes")
         time.sleep(0.4)
-    (ROOT / "data" / "laws.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+    index = {k: index[k] for k in LAWS if k in index}
+    path_index.write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
 
 if __name__ == "__main__":
     main()

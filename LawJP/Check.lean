@@ -3,6 +3,7 @@ import LawJP.Logic
 import LawJP.Historical
 import LawJP.TaxCivil
 import LawJP.InheritanceShare
+import LawJP.OutsideCorpus
 
 /-! Print the axiom dependencies of the headline theorems, so a reader can see
 that each result is closed by evaluation and not by `sorry`. -/
@@ -31,3 +32,7 @@ that each result is closed by evaluation and not by `sorry`. -/
 #print axioms LawJP.InheritanceShare.will_only_shields_a_from_tax_not_from_creditor
 #print axioms LawJP.InheritanceShare.partition_skew_tax_reaches_a_fully
 #print axioms LawJP.InheritanceShare.bequest_reached_by_39_not_5
+#print axioms LawJP.OutsideCorpus.local_tax_order_54_48_2_read_across_fails
+#print axioms LawJP.OutsideCorpus.gi_30_item2_order_irrelevant
+#print axioms LawJP.OutsideCorpus.gi_30_would_depend_on_order_if_unscoped
+#print axioms LawJP.OutsideCorpus.local_autonomy_291_5_points_at_291_6_8

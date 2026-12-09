@@ -9,7 +9,10 @@ KEYS = ["constitution","civil","penal","companies","civil_procedure","criminal_p
         "local_tax","land_lease","consumer_contract","family_registry","nationality","labor_contract",
         "immigration","railway_rule","care_rule","care_order","drug_qms_rule","device_qms_rule",
         "eia_rule","gas_accounting_rule","diet","election",
-        "income_tax","corporation_tax","consumption_tax","tax_special_measures","tax_collection"]
+        "income_tax","corporation_tax","consumption_tax","tax_special_measures","tax_collection",
+        "railway","care_insurance","pmd_act","eia","gas_business",
+        "inheritance_tax","national_tax_order","local_tax_order","tax_collection_order",
+        "local_autonomy","gi_act","digital_admin","industrial_tech"]
 
 def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'
