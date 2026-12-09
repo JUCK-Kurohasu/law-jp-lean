@@ -8,7 +8,8 @@ KEYS = ["constitution","civil","penal","companies","civil_procedure","criminal_p
         "labor_standards","road_traffic","national_tax","administrative_procedure",
         "local_tax","land_lease","consumer_contract","family_registry","nationality","labor_contract",
         "immigration","railway_rule","care_rule","care_order","drug_qms_rule","device_qms_rule",
-        "eia_rule","gas_accounting_rule","diet","election"]
+        "eia_rule","gas_accounting_rule","diet","election",
+        "income_tax","corporation_tax","consumption_tax","tax_special_measures","tax_collection"]
 
 def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n") + '"'

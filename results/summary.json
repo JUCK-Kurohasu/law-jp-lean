@@ -1,25 +1,26 @@
 {
-  "source": "https://laws.e-gov.go.jp/api/1/lawdata/{lawId}",
+  "source": "https://laws.e-gov.go.jp/api/2/law_data/{lawId}?law_full_text_format=xml",
+  "revisions": "data/laws.json (revision_id per law)",
   "snapshot": "2026-12-09",
-  "laws": 26,
-  "main_articles": 8178,
-  "supplementary_articles": 4864,
-  "references": 54678,
+  "laws": 31,
+  "main_articles": 9497,
+  "supplementary_articles": 10384,
+  "references": 111124,
   "references_by_status": {
-    "ok": 37461,
-    "external": 10374,
-    "missing": 6183,
-    "deleted": 660
+    "ok": 78949,
+    "external": 14792,
+    "missing": 14901,
+    "deleted": 2482
   },
-  "main_references": 21294,
+  "main_references": 34133,
   "main_references_by_status": {
-    "ok": 15580,
-    "external": 3898,
-    "missing": 1783,
-    "deleted": 33
+    "ok": 25838,
+    "external": 5921,
+    "missing": 2259,
+    "deleted": 115
   },
-  "raw_faults": 6843,
-  "reading_faults_verified_in_lean": 8,
+  "raw_faults": 17383,
+  "reading_faults_verified_in_lean": 11,
   "reference_faults_verified": 2,
   "laws_by_articles": {
     "constitution": 103,
@@ -47,6 +48,11 @@
     "eia_rule": 38,
     "gas_accounting_rule": 11,
     "diet": 188,
-    "election": 418
+    "election": 418,
+    "income_tax": 302,
+    "corporation_tax": 262,
+    "consumption_tax": 85,
+    "tax_special_measures": 497,
+    "tax_collection": 173
   }
 }

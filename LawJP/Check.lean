@@ -1,6 +1,7 @@
 import LawJP.ReadingFaults
 import LawJP.Logic
 import LawJP.Historical
+import LawJP.TaxCivil
 
 /-! Print the axiom dependencies of the headline theorems, so a reader can see
 that each result is closed by evaluation and not by `sorry`. -/
@@ -19,3 +20,8 @@ that each result is closed by evaluation and not by `sorry`. -/
 #print axioms LawJP.Logic.criminal_procedure_lacks_98_17
 #print axioms LawJP.Historical.election_2019_display_duty_is_unpenalised
 #print axioms LawJP.Historical.election_2019_only_display_duty_is_unpenalised
+#print axioms LawJP.TaxCivil.local_tax_603_2_2_read_across_fails
+#print axioms LawJP.TaxCivil.tsm_87_5_read_across_fails
+#print axioms LawJP.TaxCivil.tsm_88_3_read_across_fails
+#print axioms LawJP.TaxCivil.tsm_transitional_read_across_drops_42_5
+#print axioms LawJP.TaxCivil.share_asymmetry

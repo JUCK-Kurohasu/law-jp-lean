@@ -5,19 +5,24 @@
 [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) と同じ発想（データは生成、カーネルは手書き）で、
 アメリカ法ではなく **e-Gov 法令API の現行日本法** を対象にした小さな実装である。
 
-- データ源: [e-Gov 法令検索](https://laws.e-gov.go.jp/) の法令API v1 `GET /api/1/lawdata/{lawId}`（スナップショット 2026-12-09）
+- データ源: [e-Gov 法令検索](https://laws.e-gov.go.jp/) の法令API v2 `GET /api/2/law_data/{lawId}`（スナップショット 2026-12-09、法令ごとの版 ID は `data/laws.json`）
 - 証明器: Lean 4.36.0 + Lake 5.0.0（mathlib 非依存）
-- 収録: 26法令 / 本体 8,178条 / 附則 4,864条 / 相互参照 54,678件
-- `lake build` は約4分で通る
+- 収録: 31法令 / 本体 9,497条 / 附則 10,384条 / 相互参照 111,124件
+- `lake build` は約10分で通る（4コア。うち `LawJP.Refs` が約9分）
+
+v1 の `lawdata` は租税特別措置法だけ古い版（令和8年法律第12号の改正が未反映）を返したため、v2 に切り替えた。
+残り 30 法令は v1 と v2 で本則が同一である（`research/tax-civil-findings.md` §1）。
 
 ## 結果
 
 | 種別 | 件数 | 検証方法 |
 |---|---:|---|
-| 読み替え（引用句）の不一致 | **8** | 引用句が引用先に存在しないことを `native_decide` で証明 |
+| 読み替え（引用句）の不一致 | **11** | 引用句が引用先に存在しないことを `native_decide` で証明（うち税法 3） |
 | 規範矛盾の手モデル | **4** | 根拠条文の文字列を証明し、競合する帰結を `decide` で証明 |
+| 民法×税法の非対称の手モデル | **4** | 時効の援用・期間の末日・到達/発信・相続分。いずれも税法側の明文の特則で決着 |
 | 参照先の不存在（厳密確認） | **2** | 刑訴法 96条7項・98条の4第2項 → 98条の17・98条の18 |
-| 参照監査の生データ | 6,843 | パーサによる missing/deleted（誤検出を含む） |
+| 前方参照（改正附則で手当て済み） | 1 | 租特が未新設の 42条の5・10条の2の2 を引用。令和8年法律第12号附則が読み替えで外す |
+| 参照監査の生データ | 17,383 | パーサによる missing/deleted（誤検出を含む） |
 
 「矛盾」は 3 層に分けて扱う。
 
@@ -37,8 +42,11 @@
 | 医療機器QMS省令 | 83条 | 55条 | 「法第六十八条の**二**第一項」 | 「法第六十八条の**二の六**第一項」 |
 | 環境影響評価法施行規則 | 19条の3 | 1条の2 | 「範囲**と**想定される」 | 「範囲**であると**想定される」 |
 | ガス事業託送供給収支計算規則 | 10条 | 6条 | 「**第十五条**第四項の表第十一号」 | 「**第二十一条**第四項の表第十一号」 |
+| 地方税法 | 603条の2の2第2項 | 601条2項 | 「（**本項**の規定により…以下**本項**において同じ。）」 | 「（**この項**の規定により…以下**この項**において同じ。）」 |
+| 租税特別措置法 | 87条の5第2項 | 85条2項 | 「当該譲渡に係る**同条第一項に規定する**対価の額」 | 「当該譲渡に係る対価の額（**同条第一項に規定する対価の額をいう。**…）」（2023-04-01 改正後） |
+| 租税特別措置法 | 88条の3第2項 | 85条2項 | 同上 | 同上 |
 
-各段は `LawJP/ReadingFaults.lean` の定理に対応する。たとえば入管法は
+各段は `LawJP/ReadingFaults.lean`（税法の 3 段は `LawJP/TaxCivil.lean`）の定理に対応する。たとえば入管法は
 
 ```lean
 theorem immigration_13_read_across_fails :
@@ -94,14 +102,39 @@ theorem land_lease_3_and_civil_604_disagree :
 **4. 刑訴法。** 96条7項は「第九十八条の十七第一項第二号及び第四号」を、98条の4第2項は「第九十八条の十八第三項」を引用する。
 現行本体は98条の11までしか無く、98条の17・98条の18は存在しない（附則の読替えで運用上は補われる）。
 
+### 税法・民法の検証
+
+民法と税法 7 法令（国税通則法・地方税法・所得税法・法人税法・消費税法・租税特別措置法・国税徴収法）を、
+参照切れ・読替え・規範の食い違いの 3 方向から調べた。詳細は `research/tax-civil-findings.md`。
+
+- **読替え不全 3 件（根は 2 つ）。** 地方税法603条の2の2第2項は 601条2項を「本項」で引くが、601条2項は「この項」と書く（2017-04-01 の版から不一致）。
+  租特87条の5第2項・88条の3第2項は、令和5年法律第3号（2023-04-01 施行）で書き換えられる前の 85条2項の字句を引いたままである。
+- **参照切れは 0 件。** 8 法令の本則の厳密クラス 8,606 件で、ヒット 34 件は前方参照 15・表セルの誤帰属 18・旧法 1 だった。
+- **前方参照は不全ではない。** 租特の 12 条・35 箇所が未新設の 42条の5・10条の2の2 を引くが、令和8年法律第12号の附則が空白期間の引用をすべて読み替えで外している。経過措置の引用句 27 句は全部、現行本文にある。
+- **民法×税法に矛盾は無い。** 時効の援用（民法145条 / 通則法72条2項）、期間の末日（民法142条 / 通則法10条2項・地方税法20条の5第2項）、
+  到達と発信（民法97条1項 / 通則法22条）、相続分（民法902条の2 / 通則法5条2項）は、どれも税法側の明文の特則で決着する。
+  ただし相続分では、遺言で相続分 0 とされた相続人に対し、国税の承継額は 0、私人の相続債権者は法定相続分で請求できる、という非対称が残る。
+
+```lean
+theorem tsm_87_5_read_across_fails :
+    QuoteMismatch (getArticle TaxSpecialMeasures.articles "87_5")
+                  (getArticle TaxSpecialMeasures.articles "85")
+      "当該指定物品が…当該譲渡に係る同条第一項に規定する対価の額" := by  -- 引用句の中間を省略
+  native_decide
+```
+
+読替え検査は `tools/read_across.py` で行った。文中の読替え句と読替え表の行について、参照先を解決し、引用句が参照先にあるかを見る。
+既存の読替え不全 7 件を 7/7 再検出することを確認した（鉄道事業法施行規則は項数の破綻なので対象外）。
+
 ### 3. 参照監査
 
-`tools/parse.py` は全 54,678 件の「第N条」を抽出し、同一法令・名指し法令の条番号と照合する。
-本体規定だけでも 21,294 件あり、生の判定は ok 15,580 / missing 1,783 / deleted 33 / external 3,898。
+`tools/parse.py` は全 111,124 件の「第N条」を抽出し、同一法令・名指し法令の条番号と照合する。
+本体規定だけでも 34,133 件あり、生の判定は ok 25,838 / missing 2,259 / deleted 115 / external 5,921。
 
 ただし施行令・施行規則の「法第N条」は親法を指すため、そのままでは誤検出になる。
 厳密に「同一法令・コーパス内法令を名指しし、かつ同法・旧法の曖昧さが無い」ものだけを確認した結果、
 現行テキストに対する参照切れは次の2件だった（`research/reference-faults.md`）。
+税法 7 法令と民法では、同じ方法で 0 件だった（`research/tax-civil-findings.md` §2）。
 
 | 法令 | 引用元 | 引用先 | 状態 |
 |---|---|---|---|
@@ -142,9 +175,9 @@ theorem land_lease_3_and_civil_604_disagree :
 ## 手法
 
 ```
-e-Gov API ──fetch_laws.py──> data/raw/*.xml
+e-Gov API v2 ──fetch_laws.py──> data/raw/*.xml
                                   │
-                             parse.py
+                             parse.py ─────────── read_across.py ──> results/read-across.csv
                                   │
                           data/corpus.json
                                   │
@@ -152,17 +185,19 @@ e-Gov API ──fetch_laws.py──> data/raw/*.xml
                                   │
         LawJP/Corpus/*.lean, LawJP/Refs.lean, LawJP/Faults.lean
                                   │
-        LawJP/Kernel.lean + ReadingFaults.lean + Logic.lean（手書き）
+        LawJP/Kernel.lean + ReadingFaults.lean + Logic.lean + TaxCivil.lean（手書き）
                                   │
                               lake build
 ```
 
-- `tools/fetch_laws.py` — 26法令の XML を取得（`data/laws.json` に ID を記録）
+- `tools/fetch_laws.py` — 31法令の XML を API v2 で取得（`data/laws.json` に lawId と版 ID を記録）
 - `tools/parse.py` — 条・項・附則を抽出し、参照を監査（`data/corpus.json`）
+- `tools/read_across.py` — 読替え（文中の句・読替え表）の引用句が参照先にあるかを検査（`results/read-across.csv`）
 - `tools/gen_lean.py` — 条データと参照を Lean の `List` に変換
 - `LawJP/Kernel.lean` — `Article` / `Ref` / `getArticle` / `hasArticle` / `QuoteMismatch`
 - `LawJP/ReadingFaults.lean` — 読み替え不整合の定理
 - `LawJP/Logic.lean` — 規範矛盾の手モデル
+- `LawJP/TaxCivil.lean` — 税法の読替え不全・前方参照・民法×税法の非対称
 - `LawJP/Check.lean` — 主要定理の公理依存を表示
 - `tools/export_results.py` — `results/*.csv` と `summary.json` を出力
 
@@ -181,6 +216,7 @@ lake build
 ```bash
 python3 tools/fetch_laws.py
 python3 tools/parse.py
+python3 tools/read_across.py civil national_tax local_tax income_tax corporation_tax consumption_tax tax_special_measures tax_collection
 python3 tools/gen_lean.py
 python3 tools/export_results.py
 lake build
@@ -189,32 +225,34 @@ lake build
 ## 限界
 
 - **転記** — 条文は e-Gov の XML をそのまま使う。官報の原文や改正法令との照合は別途必要。
-- **パーサ** — 同法・旧法・親法（施行令の「法」）・別表の参照を完全には解釈しない。`faults.csv` の 6,843 件は候補であり、確定リストではない。
+- **パーサ** — 同法・旧法・親法（施行令の「法」）・別表の参照を完全には解釈しない。`faults.csv` の 17,383 件は候補であり、確定リストではない。
+- **読替え検査** — 参照先を解決できた句だけを見る。税法・民法 8 法令で解決できなかった 170 件は未検査。改正附則の時限的な読替えは本則の検査に入れていない。
 - **規範矛盾** — 借地借家法1条の「特別の定め」による特別法優先や、労基法の「例による」の区別で説明できる余地がある。確度を表に明記した。
-- **範囲** — 全 9,013 法令ではなく、主要 26 法令のスナップショット。条番号の欠番（削除）は範囲として保持する。
+- **範囲** — 全 9,013 法令ではなく、主要 31 法令のスナップショット。条番号の欠番（削除）は範囲として保持する。
 
 ## 構成
 
 ```
 LawJP/
   Kernel.lean          手書きの型と検索
-  Corpus/*.lean        生成された条文データ（26法令）
-  Refs.lean            生成された参照 54,678 件
+  Corpus/*.lean        生成された条文データ（31法令）
+  Refs.lean            生成された参照 111,124 件
   Faults.lean          生成された missing/deleted 参照
   ReadingFaults.lean   読み替え不整合の定理
   Logic.lean           規範矛盾のモデル
   Historical.lean      改正で消えた罰則空白の記録（公選法2019）
+  TaxCivil.lean        税法の読替え不全・前方参照・民法×税法の非対称
   Check.lean           公理依存の表示
 tools/                 取得・解析・生成・出力
 data/laws.json         対象法令と ID
 data/law_names.json    法令名 → ID（9,013件）
-results/               参照監査と読み替え不整合の CSV/JSON
-research/              調査メモ（文書化された事例、参照切れ、突ける犯罪）
+results/               参照監査・読み替え不整合・読替え検査の CSV/JSON
+research/              調査メモ（文書化された事例、参照切れ、突ける犯罪、税法・民法）
 ```
 
 ## 出典・ライセンス
 
-- 法令データ: [e-Gov 法令API](https://laws.e-gov.go.jp/api/1/lawdata/)（デジタル庁）。スナップショット 2026-12-09。
+- 法令データ: [e-Gov 法令API v2](https://laws.e-gov.go.jp/api/2/)（デジタル庁）。スナップショット 2026-12-09。
   政府標準利用規約に従う。
 - コード: MIT（`LICENSE`）。
 - 参考: [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law)、[ritsulint](https://github.com/eggpipe/ritsulint) 的な引用チェックの視点。

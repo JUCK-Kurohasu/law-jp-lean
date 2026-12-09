@@ -4,6 +4,7 @@ import LawJP.Faults
 import LawJP.ReadingFaults
 import LawJP.Logic
 import LawJP.Historical
+import LawJP.TaxCivil
 import LawJP.Check
 import LawJP.Corpus.Constitution
 import LawJP.Corpus.Civil
@@ -31,3 +32,8 @@ import LawJP.Corpus.EiaRule
 import LawJP.Corpus.GasAccountingRule
 import LawJP.Corpus.Diet
 import LawJP.Corpus.Election
+import LawJP.Corpus.IncomeTax
+import LawJP.Corpus.CorporationTax
+import LawJP.Corpus.ConsumptionTax
+import LawJP.Corpus.TaxSpecialMeasures
+import LawJP.Corpus.TaxCollection
