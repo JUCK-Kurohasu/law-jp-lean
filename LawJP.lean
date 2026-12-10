@@ -7,6 +7,7 @@ import LawJP.Historical
 import LawJP.TaxCivil
 import LawJP.InheritanceShare
 import LawJP.OutsideCorpus
+import LawJP.ReadAcrossTargets
 import LawJP.Check
 import LawJP.Corpus.Constitution
 import LawJP.Corpus.Civil
@@ -52,3 +53,11 @@ import LawJP.Corpus.LocalAutonomy
 import LawJP.Corpus.GiAct
 import LawJP.Corpus.DigitalAdmin
 import LawJP.Corpus.IndustrialTech
+import LawJP.Corpus.PetroleumCoalTax
+import LawJP.Corpus.LocalCorporationTax
+import LawJP.Corpus.AdminAppeal
+import LawJP.Corpus.GasolineTax
+import LawJP.Corpus.LocalGasolineTax
+import LawJP.Corpus.LiquorTax
+import LawJP.Corpus.LandValueTax
+import LawJP.Corpus.ProvisionalRegistration

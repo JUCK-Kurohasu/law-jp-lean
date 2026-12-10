@@ -262,5 +262,53 @@
     "revision_id": "412AC0000000044_20190401_430AC0000000033",
     "file": "data/raw/industrial_tech.xml",
     "bytes": 48072
+  },
+  "petroleum_coal_tax": {
+    "law_id": "353AC0000000025",
+    "revision_id": "353AC0000000025_20260525_506AC0000000052",
+    "file": "data/raw/petroleum_coal_tax.xml",
+    "bytes": 198521
+  },
+  "local_corporation_tax": {
+    "law_id": "426AC0000000011",
+    "revision_id": "426AC0000000011_20260401_507AC0000000013",
+    "file": "data/raw/local_corporation_tax.xml",
+    "bytes": 279965
+  },
+  "admin_appeal": {
+    "law_id": "426AC0000000068",
+    "revision_id": "426AC0000000068_20260624_508AC0000000046",
+    "file": "data/raw/admin_appeal.xml",
+    "bytes": 307918
+  },
+  "gasoline_tax": {
+    "law_id": "332AC0000000055",
+    "revision_id": "332AC0000000055_20260525_506AC0000000052",
+    "file": "data/raw/gasoline_tax.xml",
+    "bytes": 149386
+  },
+  "local_gasoline_tax": {
+    "law_id": "330AC0000000104",
+    "revision_id": "330AC0000000104_20260401_508AC0000000012",
+    "file": "data/raw/local_gasoline_tax.xml",
+    "bytes": 84395
+  },
+  "liquor_tax": {
+    "law_id": "328AC0000000006",
+    "revision_id": "328AC0000000006_20260525_506AC0000000052",
+    "file": "data/raw/liquor_tax.xml",
+    "bytes": 636969
+  },
+  "land_value_tax": {
+    "law_id": "403AC0000000069",
+    "revision_id": "403AC0000000069_20250601_504AC0000000068",
+    "file": "data/raw/land_value_tax.xml",
+    "bytes": 387562
+  },
+  "provisional_registration": {
+    "law_id": "353AC0000000078",
+    "revision_id": "353AC0000000078_20050401_416AC0000000152",
+    "file": "data/raw/provisional_registration.xml",
+    "bytes": 38470
   }
 }

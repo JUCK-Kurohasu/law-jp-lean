@@ -1,25 +1,25 @@
 {
   "source": "https://laws.e-gov.go.jp/api/2/law_data/{lawId}?law_full_text_format=xml",
   "revisions": "data/laws.json (revision_id per law)",
-  "snapshot": "2026-12-09",
-  "laws": 44,
-  "main_articles": 12383,
-  "supplementary_articles": 13416,
-  "references": 148134,
+  "snapshot": "2026-12-09 (8 laws added 2026-12-10)",
+  "laws": 52,
+  "main_articles": 12728,
+  "supplementary_articles": 14057,
+  "references": 152159,
   "references_by_status": {
-    "ok": 108384,
-    "external": 18798,
-    "missing": 17878,
-    "deleted": 3074
+    "ok": 111771,
+    "external": 18913,
+    "missing": 18365,
+    "deleted": 3110
   },
-  "main_references": 47042,
+  "main_references": 48067,
   "main_references_by_status": {
-    "ok": 38446,
-    "external": 6662,
-    "missing": 1753,
-    "deleted": 181
+    "ok": 39957,
+    "external": 6096,
+    "missing": 1831,
+    "deleted": 183
   },
-  "raw_faults": 20952,
+  "raw_faults": 21475,
   "references_to_parent": 5971,
   "main_references_to_parent_by_status": {
     "ok": 4986,
@@ -71,6 +71,14 @@
     "local_autonomy": 520,
     "gi_act": 45,
     "digital_admin": 28,
-    "industrial_tech": 19
+    "industrial_tech": 19,
+    "petroleum_coal_tax": 28,
+    "local_corporation_tax": 58,
+    "admin_appeal": 87,
+    "gasoline_tax": 34,
+    "local_gasoline_tax": 17,
+    "liquor_tax": 61,
+    "land_value_tax": 40,
+    "provisional_registration": 20
   }
 }
