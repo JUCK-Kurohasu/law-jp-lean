@@ -19,8 +19,10 @@ Ruby readings (<Rt>) are dropped, so 「罹」 is matched as written, not as 「
 Read-across tables (次の表の上欄…中欄…下欄に掲げる字句) are checked row by row: the
 first column names the provision (a blank cell or rowspan repeats the one above; a bare
 第N項 is a paragraph of the article the sentence names with 同条, else of the article
-holding the table), the second column is A.  Rows whose first column is a chapter or
-section (第二章第一節, 次節) are reported as target-unresolved.
+holding the table), the second column is A.  A table placed in an appended table
+(「別表第一の上欄に掲げる規定…中欄…下欄」, 行政不服審査法9条3項) is read the same way.  Rows whose first column is a chapter,
+section or subsection of the same law (第二章第一節, 第三款, 次節) are checked against the
+text of every article in that unit (status absent-in-scope if A occurs in none of them).
 
 usage:  read_across.py [LAW_KEY ...]      (default: every law in data/laws.json)
 writes: results/read-across.csv
@@ -70,18 +72,37 @@ def sentences(e):
     return "".join(text_of(s) for s in e.iter("Sentence"))
 
 
+def has(A, x):
+    """A occurs in x.  The loader joins the cells of a <Column> row with nothing, while an
+    amending clause quotes them with a full-width space (「第三十三条前段　書類その他の物件」)."""
+    return A in x or A.replace("\u3000", "") in x
+
+
+UNITS = ("Part", "Chapter", "Section", "Subsection", "Division")   # 編・章・節・款・目
+
+
 def load(key, path):
     body = ET.parse(path).getroot().find(".//LawBody")
     main = body.find("MainProvision")
+    loc = {}
+    def walk(e, ctx):
+        for c in e:
+            if c.tag in UNITS:
+                walk(c, {**ctx, c.tag: c.get("Num")})
+            elif c.tag == "Article":
+                loc[c.get("Num")] = ctx
+    if main is not None:
+        walk(main, {})
     arts, order = {}, []
     for a in (main.iter("Article") if main is not None else []):
         paras = {}
         for p in a.findall("Paragraph"):
             paras[p.get("Num")] = p
-        arts[a.get("Num")] = {"el": a, "paras": paras,
+        arts[a.get("Num")] = {"el": a, "paras": paras, "loc": loc.get(a.get("Num"), {}),
                               "text": sentences(a), "caption": a.findtext("ArticleCaption") or ""}
         order.append(a.get("Num"))
-    return {"title": body.findtext("LawTitle"), "arts": arts, "order": order}
+    appdx = {(t.findtext("AppdxTableTitle") or "").strip(): t for t in body.iter("AppdxTable")}
+    return {"title": body.findtext("LawTitle"), "arts": arts, "order": order, "appdx": appdx}
 
 
 NUM = rf"[{K}]+"
@@ -95,6 +116,33 @@ def art_num(m):
     for p in re.findall(rf"の({NUM})", m.group(2) or ""):
         n += "_" + str(kanji_number(p))
     return n
+
+
+SCOPE = re.compile(rf"(?:第({NUM})章)?(?:第({NUM})節)?(?:第({NUM})款)?")
+
+
+def scope_articles(law, anum, target_txt):
+    """Articles of a chapter / section / subsection named as a read-across target in the same
+    law (第二章第一節, 第三款, 次節, 前節), or None if target_txt names no such unit."""
+    here = law["arts"][anum]["loc"]
+    want = {"Part": here.get("Part")} if here.get("Part") else {}
+    if target_txt in ("次節", "前節"):
+        sec = here.get("Section")
+        if not sec or not sec.isdigit():
+            return None
+        want.update(Chapter=here.get("Chapter"), Section=str(int(sec) + (1 if target_txt == "次節" else -1)))
+    else:
+        m = SCOPE.fullmatch(target_txt)
+        if not m or not any(m.groups()):
+            return None
+        ch, se, su = (str(kanji_number(g)) if g else None for g in m.groups())
+        want["Chapter"] = ch or here.get("Chapter")
+        if se or su:
+            want["Section"] = se or here.get("Section")
+        if su:
+            want["Subsection"] = su
+    found = [n for n in law["order"] if all(law["arts"][n]["loc"].get(k) == v for k, v in want.items())]
+    return found or None
 
 
 def bare_parent(prefix, key):
@@ -216,7 +264,7 @@ def target_chunk(t, pos):
     return m.group(1) if m else ""
 
 
-STATS = {"inline": 0, "table": 0}  # clauses whose target resolved and was searched
+STATS = {"inline": 0, "table": 0, "scope": 0}  # clauses whose target resolved and was searched
 
 
 def check(laws, names, keys):
@@ -269,11 +317,11 @@ def check(laws, names, keys):
                         rows.append(row(key, anum, pnum, tlaw, tart, tparas, chunk, A, B, "target-unresolved", "", ""))
                         continue
                     ta = tl["arts"][tart]
-                    in_art = A in ta["text"]
+                    in_art = has(A, ta["text"])
                     STATS["inline"] += 1
                     if tparas:
                         ptexts = [sentences(ta["paras"][q]) for q in tparas if q in ta["paras"]]
-                        in_para = any(A in x for x in ptexts) if ptexts else None
+                        in_para = any(has(A, x) for x in ptexts) if ptexts else None
                     else:
                         in_para = in_art
                     if in_para:
@@ -325,8 +373,14 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
         laws_in = {r[1] for r in refs}
         if len(laws_in) == 1 and key not in laws_in:
             deflaw = laws_in.pop()
+    src = p                                   # the table sits in the paragraph, or in 別表第N
+    if p.find(".//TableStruct") is None:
+        mb = re.search(rf"(別表第{NUM}(?:の{NUM})*)の上欄", s)
+        src = law["appdx"].get(mb.group(1)) if mb else None
+        if src is None:
+            return
     carry, carry_left, prev_art = None, 0, None
-    for tr in p.iter("TableRow"):
+    for tr in src.iter("TableRow"):
         cols = tr.findall("TableColumn")
         texts = [cell_text(c) for c in cols]
         if any(t in HEADER for t in texts):
@@ -368,6 +422,13 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
         else:
             tart = None
         if tart is None:
+            scope = scope_articles(law, anum, target_txt) if tlaw == key else None
+            if scope:                         # a whole chapter / section: the words must occur in it
+                STATS["scope"] += 1
+                if not has(A, "".join(law["arts"][n]["text"] for n in scope)):
+                    rows.append(row(key, anum, pnum, tlaw, scope[0] + "-" + scope[-1], [], "表:" + target_txt,
+                                    A, B, "absent-in-scope", flag, target_txt + " | " + A + " | " + B))
+                continue
             rows.append(row(key, anum, pnum, tlaw, "", [], "表:" + target_txt, A, B, "target-unresolved", flag, ""))
             continue
         prev_art = (tlaw, tart)
@@ -380,9 +441,10 @@ def check_tables(laws, res, key, law, idx, anum, pnum, p, rows):
             rows.append(row(key, anum, pnum, tlaw, tart, tparas, "表:" + target_txt, A, B, "target-unresolved", flag, ""))
             continue
         ta = tl["arts"][tart]
-        in_art = A in ta["text"]
+        caption = ta["caption"] if "見出し" in target_txt else ""   # 「第三十条の見出し」
+        in_art = has(A, ta["text"]) or has(A, caption)
         ptexts = [sentences(ta["paras"][q]) for q in tparas if q in ta["paras"]]
-        in_para = any(A in x for x in ptexts) if ptexts else in_art
+        in_para = (any(has(A, x) for x in ptexts) or has(A, caption)) if ptexts else in_art
         STATS["table"] += 1
         if in_para:
             continue
@@ -413,7 +475,10 @@ def resolve(chunk, t, pos, refs, key, anum, pnum, idx, law, res):
     if m:
         tart = art_num(m)
         if tlaw is None:
-            tlaw = key
+            # a bare 第N条 that continues a list (「同法第九十三条第一項及び第百六十五条の五の三
+            # 第一項中」) belongs to the list's law, as law_refs resolved it
+            same = [r for r in refs if r[0] < pos and r[2] == tart]
+            tlaw = same[-1][1] if same else key
     elif "同条" in chunk:
         cut = t.rfind("同条", 0, pos)          # refs in a parenthesis after 同条 do not count
         subj = junyo_subject(t, cut, refs)

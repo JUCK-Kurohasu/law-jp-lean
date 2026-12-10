@@ -59,6 +59,16 @@ LAWS = {
     "gi_act": "426AC0000000084",
     "digital_admin": "414AC0000000151",
     "industrial_tech": "412AC0000000044",
+    # laws that the tax acts read across into but the corpus lacked (the 85 target-unresolved
+    # rows of the tax / Civil Code study that pointed outside the corpus; research/read-across-targets.md)
+    "petroleum_coal_tax": "353AC0000000025",
+    "local_corporation_tax": "426AC0000000011",
+    "admin_appeal": "426AC0000000068",
+    "gasoline_tax": "332AC0000000055",
+    "local_gasoline_tax": "330AC0000000104",
+    "liquor_tax": "328AC0000000006",
+    "land_value_tax": "403AC0000000069",
+    "provisional_registration": "353AC0000000078",
 }
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

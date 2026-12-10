@@ -31,7 +31,7 @@ def main():
     summary = {
         "source": "https://laws.e-gov.go.jp/api/2/law_data/{lawId}?law_full_text_format=xml",
         "revisions": "data/laws.json (revision_id per law)",
-        "snapshot": "2026-12-09",
+        "snapshot": "2026-12-09 (8 laws added 2026-12-10)",
         "laws": len(d["articles"]),
         "main_articles": sum(len(v) for v in d["articles"].values()),
         "supplementary_articles": sum(len(v) for v in d["supplementary"].values()),

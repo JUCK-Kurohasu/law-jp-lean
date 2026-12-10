@@ -80,7 +80,10 @@ def audit(corpus, names, name_re):
     for key, law in corpus.items():
         for rec in law["articles"] + law["supplementary"]:
             text = rec["text"]
-            hits = [(m.start(), m.end(), m.group()) for m in name_re.finditer(text)]
+            # a name never ends inside the word 法律: the alias 「四十年法」 (local tax act,
+            # supplementary provisions) would otherwise match 「（昭和四十年法律第…号）」
+            hits = [(m.start(), m.end(), m.group()) for m in name_re.finditer(text)
+                    if not text.startswith("律", m.end())]
             last_law = None
             for m in REF.finditer(text):
                 n = str(kanji_number(m.group(1)))

@@ -4,6 +4,7 @@ import LawJP.Historical
 import LawJP.TaxCivil
 import LawJP.InheritanceShare
 import LawJP.OutsideCorpus
+import LawJP.ReadAcrossTargets
 
 /-! Print the axiom dependencies of the headline theorems, so a reader can see
 that each result is closed by evaluation and not by `sorry`. -/
@@ -36,3 +37,7 @@ that each result is closed by evaluation and not by `sorry`. -/
 #print axioms LawJP.OutsideCorpus.gi_30_item2_order_irrelevant
 #print axioms LawJP.OutsideCorpus.gi_30_would_depend_on_order_if_unscoped
 #print axioms LawJP.OutsideCorpus.local_autonomy_291_5_points_at_291_6_8
+#print axioms LawJP.ReadAcrossTargets.tsm_9_6_reads_income_tax_165_5_3
+#print axioms LawJP.ReadAcrossTargets.tsm_90_3_3_reads_petroleum_coal_tax_18_2
+#print axioms LawJP.ReadAcrossTargets.liquor_tax_10_cites_penal_204
+#print axioms LawJP.ReadAcrossTargets.admin_appeal_30_phrase_only_in_heading
